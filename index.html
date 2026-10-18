@@ -7,20 +7,11 @@
             content="width=device-width, initial-scale=1, viewport-fit=cover"
         />
         <meta name="color-scheme" content="light dark" />
-        <meta
-            name="theme-color"
-            content="#f5f3ff"
-            media="(prefers-color-scheme: light)"
-        />
-        <meta
-            name="theme-color"
-            content="#11101a"
-            media="(prefers-color-scheme: dark)"
-        />
+        <meta name="theme-color" content="#f7f7fb" />
         <meta name="referrer" content="no-referrer" />
         <meta
             name="description"
-            content="Convert regular text into squared, double-struck, bold, or monospace Unicode text instantly. Private, accessible, and runs entirely in your browser."
+            content="Convert text into bold, italic, script, fraktur, double-struck, squared and other Unicode styles. Runs entirely in your browser."
         />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Glyph — Unicode Text Styler" />
@@ -29,6 +20,10 @@
             content="Create copy-ready Unicode text in seconds. Everything stays in your browser."
         />
         <meta property="og:site_name" content="Glyph" />
+        <link
+            rel="icon"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%23db2777'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='22.5' fill='%23fff' font-family='system-ui,sans-serif' font-size='18' font-weight='800' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E"
+        />
         <title>Glyph — Unicode Text Styler</title>
 
         <script>
@@ -56,11 +51,19 @@
                 body,
                 h1,
                 h2,
-                p {
+                p,
+                fieldset {
                     margin: 0;
                 }
+                fieldset {
+                    min-width: 0;
+                    padding: 0;
+                    border: 0;
+                }
+                legend {
+                    padding: 0;
+                }
                 button,
-                select,
                 textarea {
                     font: inherit;
                 }
@@ -72,25 +75,33 @@
             @layer base {
                 :root {
                     color-scheme: light dark;
-                    --bg: #f7f7fb;
-                    --surface: rgb(255 255 255 / 0.82);
-                    --surface-solid: #fff;
-                    --surface-soft: #f5f4fa;
-                    --text: #1c1924;
-                    --muted: #6f6a7d;
-                    --border: #dedbe7;
-                    --border-strong: #c6c1d3;
-                    --primary: #6d43e5;
-                    --primary-hover: #5d35cf;
-                    --primary-soft: #eee9ff;
-                    --danger: #b42318;
-                    --ring: rgb(109 67 229 / 0.24);
+                    --bg: light-dark(#f7f7fb, #11101a);
+                    --surface: light-dark(#fff, #1b1928);
+                    --surface-soft: light-dark(#f4f3f9, #232033);
+                    --text: light-dark(#1c1924, #f4f1fb);
+                    --muted: light-dark(#6f6a7d, #aaa4ba);
+                    --border: light-dark(#e2dfea, #353147);
+                    --border-strong: light-dark(#c6c1d3, #514c62);
+                    --primary: light-dark(#6d43e5, #a98cff);
+                    --primary-hover: light-dark(#5d35cf, #bda8ff);
+                    --primary-soft: light-dark(#eee9ff, #2c2448);
+                    --on-primary: light-dark(#fff, #160f2e);
+                    --danger: light-dark(#b42318, #ff8a80);
+                    --ring: light-dark(
+                        rgb(109 67 229 / 0.24),
+                        rgb(169 140 255 / 0.3)
+                    );
+                    --shadow-color: light-dark(
+                        rgb(41 30 77 / 0.08),
+                        rgb(0 0 0 / 0.32)
+                    );
                     --shadow:
-                        0 24px 80px rgb(41 30 77 / 0.12),
-                        0 2px 8px rgb(41 30 77 / 0.06);
-                    --radius-lg: 24px;
-                    --radius-md: 14px;
+                        0 1px 2px var(--shadow-color),
+                        0 12px 40px var(--shadow-color);
+                    --radius-lg: 18px;
+                    --radius-md: 12px;
                     --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+                    --gap: 16px;
                     font-family:
                         Inter,
                         ui-sans-serif,
@@ -101,67 +112,31 @@
                         sans-serif;
                     font-synthesis: none;
                 }
-
+                :root[data-theme="light"] {
+                    color-scheme: light;
+                }
                 :root[data-theme="dark"] {
                     color-scheme: dark;
-                    --bg: #11101a;
-                    --surface: rgb(29 27 42 / 0.86);
-                    --surface-solid: #1d1b2a;
-                    --surface-soft: #252236;
-                    --text: #f4f1fb;
-                    --muted: #aaa4ba;
-                    --border: #3c384c;
-                    --border-strong: #555064;
-                    --primary: #a98cff;
-                    --primary-hover: #bda8ff;
-                    --primary-soft: #302653;
-                    --danger: #ff8a80;
-                    --ring: rgb(169 140 255 / 0.27);
-                    --shadow:
-                        0 24px 80px rgb(0 0 0 / 0.38),
-                        0 2px 8px rgb(0 0 0 / 0.24);
-                }
-
-                @media (prefers-color-scheme: dark) {
-                    :root[data-theme="system"] {
-                        color-scheme: dark;
-                        --bg: #11101a;
-                        --surface: rgb(29 27 42 / 0.86);
-                        --surface-solid: #1d1b2a;
-                        --surface-soft: #252236;
-                        --text: #f4f1fb;
-                        --muted: #aaa4ba;
-                        --border: #3c384c;
-                        --border-strong: #555064;
-                        --primary: #a98cff;
-                        --primary-hover: #bda8ff;
-                        --primary-soft: #302653;
-                        --danger: #ff8a80;
-                        --ring: rgb(169 140 255 / 0.27);
-                        --shadow:
-                            0 24px 80px rgb(0 0 0 / 0.38),
-                            0 2px 8px rgb(0 0 0 / 0.24);
-                    }
                 }
 
                 body {
                     min-width: 320px;
                     min-height: 100vh;
                     min-height: 100dvh;
-                    padding: max(20px, env(safe-area-inset-top))
-                        max(20px, env(safe-area-inset-right))
-                        max(20px, env(safe-area-inset-bottom))
-                        max(20px, env(safe-area-inset-left));
+                    padding: max(var(--gap), env(safe-area-inset-top))
+                        max(var(--gap), env(safe-area-inset-right))
+                        max(var(--gap), env(safe-area-inset-bottom))
+                        max(var(--gap), env(safe-area-inset-left));
                     background:
                         radial-gradient(
-                            circle at 12% 4%,
-                            rgb(139 92 246 / 0.12),
-                            transparent 30rem
+                            circle at 8% 0%,
+                            rgb(139 92 246 / 0.1),
+                            transparent 32rem
                         ),
                         radial-gradient(
-                            circle at 90% 92%,
-                            rgb(236 72 153 / 0.09),
-                            transparent 30rem
+                            circle at 95% 100%,
+                            rgb(236 72 153 / 0.07),
+                            transparent 32rem
                         ),
                         var(--bg);
                     color: var(--text);
@@ -171,18 +146,32 @@
                 }
 
                 button,
-                select {
+                label:has(> input[type="radio"]) {
                     cursor: pointer;
                 }
                 button:disabled {
                     cursor: not-allowed;
-                    opacity: 0.48;
+                    opacity: 0.45;
+                }
+                button:active:not(:disabled) {
+                    transform: translateY(1px);
+                }
+                svg {
+                    flex: 0 0 auto;
+                    width: 18px;
+                    height: 18px;
+                    fill: none;
+                    stroke: currentColor;
+                    stroke-width: 2;
+                    stroke-linecap: round;
+                    stroke-linejoin: round;
                 }
                 ::selection {
                     background: var(--primary);
-                    color: #fff;
+                    color: var(--on-primary);
                 }
-                :focus-visible {
+                :focus-visible,
+                label:has(> input:focus-visible) {
                     outline: 3px solid var(--ring);
                     outline-offset: 2px;
                 }
@@ -190,208 +179,252 @@
 
             @layer components {
                 .app {
-                    width: min(100%, 1080px);
+                    display: grid;
+                    grid-template-rows: auto minmax(0, 1fr);
+                    grid-template-columns: minmax(0, 1fr);
+                    gap: var(--gap);
+                    width: min(100%, 1800px);
                     margin-inline: auto;
-                    padding: clamp(20px, 4vw, 40px);
-                    border: 1px solid var(--border);
-                    border-radius: var(--radius-lg);
-                    background: var(--surface);
-                    box-shadow: var(--shadow);
-                    backdrop-filter: blur(18px);
-                    -webkit-backdrop-filter: blur(18px);
                 }
 
-                .topbar,
-                .field-head,
-                .actions,
-                .dialog-head,
-                .history-footer {
+                /* Header */
+                .topbar {
                     display: flex;
                     align-items: center;
-                }
-
-                .topbar {
-                    justify-content: space-between;
-                    gap: 16px;
-                    margin-bottom: 26px;
+                    gap: 10px;
                 }
                 .brand {
                     display: flex;
                     align-items: center;
-                    gap: 12px;
-                    min-width: 0;
+                    gap: 10px;
+                    margin-right: auto;
                 }
                 .brand-mark {
                     display: grid;
-                    flex: 0 0 auto;
-                    width: 44px;
+                    width: 34px;
                     aspect-ratio: 1;
                     place-items: center;
-                    border-radius: 13px;
+                    border-radius: 10px;
                     background: linear-gradient(135deg, #7c3aed, #db2777);
-                    box-shadow: 0 8px 24px rgb(109 67 229 / 0.25);
+                    box-shadow: 0 6px 18px rgb(109 67 229 / 0.25);
                     color: #fff;
-                    font-size: 21px;
+                    font-size: 17px;
                     font-weight: 850;
                 }
                 h1 {
-                    font-size: clamp(1.3rem, 3vw, 1.75rem);
-                    line-height: 1.1;
-                    letter-spacing: -0.035em;
-                }
-                .eyebrow {
-                    margin-top: 4px;
-                    color: var(--muted);
-                    font-size: 0.82rem;
+                    font-size: 1.25rem;
+                    letter-spacing: -0.03em;
                 }
 
-                .icon-button,
-                .secondary-button,
-                .primary-button,
-                .text-button,
-                .copy-button {
+                .button {
                     display: inline-flex;
                     align-items: center;
                     justify-content: center;
-                    gap: 8px;
-                    min-height: 40px;
-                    border-radius: 11px;
+                    gap: 7px;
+                    min-height: 38px;
+                    padding: 0 12px;
+                    border: 1px solid var(--border);
+                    border-radius: 10px;
+                    background: var(--surface);
+                    color: var(--text);
+                    font-size: 0.84rem;
+                    font-weight: 650;
                     transition:
                         background-color 0.18s var(--ease),
                         border-color 0.18s var(--ease),
-                        color 0.18s var(--ease),
-                        transform 0.18s var(--ease);
+                        color 0.18s var(--ease);
                 }
-                .icon-button {
-                    width: 42px;
-                    padding: 0;
-                    border: 1px solid var(--border);
-                    background: var(--surface-soft);
-                    color: var(--text);
-                }
-                .icon-button:hover,
-                .secondary-button:hover {
+                .button:hover:not(:disabled) {
                     border-color: var(--border-strong);
                     background: var(--primary-soft);
                 }
-                .icon-button svg,
-                button svg {
-                    width: 18px;
-                    height: 18px;
-                    stroke: currentColor;
+                .button.icon-only {
+                    width: 38px;
+                    padding: 0;
                 }
-                button:active {
-                    transform: translateY(1px);
+                .badge {
+                    min-width: 20px;
+                    padding: 0 6px;
+                    border-radius: 99px;
+                    background: var(--primary-soft);
+                    color: var(--primary);
+                    font-size: 0.72rem;
+                    font-variant-numeric: tabular-nums;
+                    line-height: 20px;
+                    text-align: center;
+                }
+                .badge:empty {
+                    display: none;
                 }
 
-                .intro {
-                    max-width: 680px;
-                    margin-bottom: 24px;
+                .theme-switch {
+                    display: flex;
+                    padding: 3px;
+                    border: 1px solid var(--border);
+                    border-radius: 11px;
+                    background: var(--surface);
                 }
-                .intro h2 {
-                    font-size: clamp(1.65rem, 4.5vw, 2.75rem);
-                    line-height: 1.08;
-                    letter-spacing: -0.05em;
+                .theme-switch label {
+                    display: grid;
+                    width: 32px;
+                    height: 30px;
+                    place-items: center;
+                    border-radius: 8px;
+                    color: var(--muted);
+                    transition:
+                        background-color 0.18s var(--ease),
+                        color 0.18s var(--ease);
                 }
-                .intro h2 span {
+                .theme-switch label:hover {
+                    color: var(--text);
+                }
+                .theme-switch label:has(input:checked) {
+                    background: var(--primary-soft);
                     color: var(--primary);
                 }
-                .intro p {
-                    margin-top: 10px;
-                    color: var(--muted);
-                    font-size: clamp(0.95rem, 2vw, 1.05rem);
+                .theme-switch svg {
+                    width: 16px;
+                    height: 16px;
                 }
 
-                .controls {
-                    display: grid;
-                    grid-template-columns: minmax(0, 1fr) auto;
-                    gap: 12px;
-                    align-items: end;
-                    margin-bottom: 18px;
-                }
-                label,
-                .label {
-                    color: var(--text);
-                    font-size: 0.85rem;
-                    font-weight: 720;
-                }
-                label {
-                    display: block;
-                    margin-bottom: 7px;
-                }
-                select {
-                    width: 100%;
-                    min-height: 46px;
-                    padding: 0 42px 0 14px;
-                    border: 1px solid var(--border);
-                    border-radius: 12px;
-                    appearance: none;
-                    background-color: var(--surface-soft);
-                    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23716b7e' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-                    background-position: right 14px center;
-                    background-repeat: no-repeat;
-                    color: var(--text);
-                }
-                select:hover {
-                    border-color: var(--border-strong);
-                }
-                select:focus {
-                    border-color: var(--primary);
-                    outline: 3px solid var(--ring);
-                }
-
-                .privacy-note {
-                    display: flex;
-                    align-items: center;
-                    gap: 7px;
-                    min-height: 46px;
-                    padding-inline: 13px;
-                    color: var(--muted);
-                    font-size: 0.78rem;
-                    white-space: nowrap;
-                }
-                .privacy-note svg {
-                    width: 15px;
-                    height: 15px;
-                    color: #16845b;
-                }
-
+                /* Main layout */
                 .workspace {
                     display: grid;
-                    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
-                    align-items: center;
+                    grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+                    gap: var(--gap);
+                    min-height: 0;
+                }
+                .panel {
+                    border: 1px solid var(--border);
+                    border-radius: var(--radius-lg);
+                    background: var(--surface);
+                    box-shadow: var(--shadow);
+                }
+
+                /* Style picker */
+                .styles {
+                    display: flex;
+                    flex-direction: column;
+                    min-height: 0;
+                    padding: 14px 0 0;
+                }
+                .panel-title,
+                .field-head label {
+                    color: var(--muted);
+                    font-size: 0.75rem;
+                    font-weight: 700;
+                    letter-spacing: 0.06em;
+                    text-transform: uppercase;
+                }
+                .styles .panel-title {
+                    padding: 0 16px 10px;
+                }
+                .style-list {
+                    position: relative;
+                    display: grid;
+                    align-content: start;
+                    gap: 4px;
+                    min-height: 0;
+                    padding: 0 8px 8px;
+                    overflow: auto;
+                    overscroll-behavior: contain;
+                    scrollbar-width: thin;
+                }
+                .style-option {
+                    position: relative;
+                    display: grid;
+                    gap: 1px;
+                    padding: 9px 12px;
+                    border: 1px solid transparent;
+                    border-radius: var(--radius-md);
+                    transition:
+                        background-color 0.15s var(--ease),
+                        border-color 0.15s var(--ease);
+                }
+                .style-option:hover {
+                    background: var(--surface-soft);
+                }
+                .style-option:has(input:checked) {
+                    border-color: var(--primary);
+                    background: var(--primary-soft);
+                }
+                .style-name {
+                    color: var(--muted);
+                    font-size: 0.72rem;
+                    font-weight: 600;
+                }
+                .style-option:has(input:checked) .style-name {
+                    color: var(--primary);
+                }
+                .style-preview {
+                    overflow: hidden;
+                    font-size: 1.02rem;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+
+                /* Editors */
+                .editors {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr);
+                    align-items: stretch;
+                    min-height: 0;
                 }
                 .field {
+                    display: flex;
+                    flex-direction: column;
                     min-width: 0;
+                    min-height: 0;
+                    padding: 10px 10px 10px;
                 }
                 .field-head {
-                    justify-content: space-between;
-                    gap: 12px;
-                    margin-bottom: 8px;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    min-height: 36px;
+                    padding: 0 6px 8px;
                 }
-                output {
+                .field-head output {
+                    margin-left: auto;
                     color: var(--muted);
-                    font-size: 0.76rem;
+                    font-size: 0.75rem;
                     font-variant-numeric: tabular-nums;
                     white-space: nowrap;
                 }
+                .field-head .button {
+                    min-height: 28px;
+                    padding: 0 8px;
+                    border-color: transparent;
+                    background: transparent;
+                    color: var(--muted);
+                    font-size: 0.75rem;
+                }
+                .field-head .button:hover:not(:disabled) {
+                    color: var(--text);
+                }
+                .field-head svg {
+                    width: 14px;
+                    height: 14px;
+                }
                 .textarea-shell {
                     position: relative;
+                    display: grid;
+                    flex: 1;
+                    min-height: 0;
                 }
                 textarea {
                     display: block;
                     width: 100%;
-                    min-height: 250px;
-                    max-height: 60vh;
-                    resize: vertical;
-                    padding: 16px 16px 62px;
-                    border: 1px solid var(--border);
+                    min-height: 220px;
+                    resize: none;
+                    padding: 14px 16px 64px;
+                    border: 1px solid transparent;
                     border-radius: var(--radius-md);
                     background: var(--surface-soft);
                     color: var(--text);
                     caret-color: var(--primary);
-                    font-size: max(16px, 0.98rem);
-                    line-height: 1.6;
+                    font-size: max(16px, 1.05rem);
+                    line-height: 1.65;
                     outline: none;
                     transition:
                         border-color 0.18s var(--ease),
@@ -399,133 +432,119 @@
                         background-color 0.18s var(--ease);
                 }
                 textarea:hover {
-                    border-color: var(--border-strong);
+                    border-color: var(--border);
                 }
                 textarea:focus {
                     border-color: var(--primary);
-                    background: var(--surface-solid);
+                    background: var(--surface);
                     box-shadow: 0 0 0 4px var(--ring);
                 }
                 textarea::placeholder {
                     color: var(--muted);
-                    opacity: 0.72;
+                    opacity: 0.75;
                 }
+
                 .copy-button {
                     position: absolute;
                     right: 10px;
                     bottom: 10px;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 7px;
                     min-height: 38px;
-                    padding: 0 13px;
+                    padding: 0 14px;
+                    border-radius: 10px;
                     background: var(--primary);
-                    color: #fff;
-                    font-size: 0.82rem;
-                    font-weight: 750;
                     box-shadow: 0 5px 16px rgb(109 67 229 / 0.22);
+                    color: var(--on-primary);
+                    font-size: 0.84rem;
+                    font-weight: 700;
+                    transition: background-color 0.18s var(--ease);
                 }
-                .copy-button:hover {
+                .copy-button:hover:not(:disabled) {
                     background: var(--primary-hover);
                 }
                 .copy-button:disabled {
                     box-shadow: none;
                 }
+                .copy-button svg {
+                    width: 16px;
+                    height: 16px;
+                }
+                .copy-button[data-copied] svg {
+                    animation: pop 0.3s var(--ease);
+                }
+                .copy-button kbd {
+                    padding: 1px 5px;
+                    border-radius: 5px;
+                    background: rgb(255 255 255 / 0.18);
+                    font: inherit;
+                    font-size: 0.72rem;
+                    opacity: 0.85;
+                }
+                @media not (pointer: fine) {
+                    .copy-button kbd {
+                        display: none;
+                    }
+                }
+
                 .direction {
                     display: grid;
                     place-items: center;
-                    width: 34px;
-                    aspect-ratio: 1;
-                    margin-inline: auto;
-                    border: 1px solid var(--border);
-                    border-radius: 50%;
-                    background: var(--surface-solid);
-                    color: var(--primary);
+                    color: var(--border-strong);
                 }
                 .direction svg {
-                    width: 17px;
-                    height: 17px;
+                    width: 20px;
+                    height: 20px;
                 }
 
-                .actions {
-                    flex-wrap: wrap;
-                    gap: 9px;
-                    margin-top: 18px;
-                }
-                .secondary-button,
-                .primary-button {
-                    min-height: 42px;
-                    padding: 0 14px;
-                    font-size: 0.84rem;
-                    font-weight: 700;
-                }
-                .secondary-button {
-                    border: 1px solid var(--border);
-                    background: var(--surface-soft);
-                    color: var(--text);
-                }
-                .primary-button {
-                    margin-left: auto;
-                    background: var(--text);
-                    color: var(--surface-solid);
-                }
-                .primary-button:hover {
-                    opacity: 0.86;
-                }
-                .shortcut {
-                    width: 100%;
-                    margin-top: 11px;
-                    color: var(--muted);
-                    font-size: 0.76rem;
-                    text-align: right;
-                }
-                kbd {
-                    padding: 2px 6px;
-                    border: 1px solid var(--border);
-                    border-bottom-width: 2px;
-                    border-radius: 5px;
-                    background: var(--surface-soft);
-                    color: var(--text);
-                    font: inherit;
-                    font-size: 0.7rem;
-                }
-
+                /* History dialog */
                 dialog {
                     width: min(620px, calc(100% - 32px));
                     max-height: min(720px, calc(100dvh - 32px));
                     padding: 0;
                     border: 1px solid var(--border);
                     border-radius: 20px;
-                    background: var(--surface-solid);
+                    background: var(--surface);
                     color: var(--text);
                     box-shadow: var(--shadow);
                 }
                 dialog::backdrop {
-                    background: rgb(12 10 20 / 0.58);
+                    background: rgb(12 10 20 / 0.55);
                     backdrop-filter: blur(4px);
                 }
                 dialog[open] {
                     animation: dialog-in 0.2s var(--ease);
                 }
-                .dialog-head {
+                .dialog-head,
+                .dialog-foot {
+                    display: flex;
+                    align-items: center;
                     justify-content: space-between;
-                    padding: 20px 20px 14px;
+                    padding: 16px 20px;
                 }
                 .dialog-head h2 {
-                    font-size: 1.15rem;
+                    font-size: 1.1rem;
                     letter-spacing: -0.02em;
+                }
+                .dialog-foot {
+                    justify-content: flex-end;
+                    border-top: 1px solid var(--border);
                 }
                 .dialog-body {
                     max-height: min(520px, calc(100dvh - 180px));
-                    padding: 2px 20px 16px;
+                    padding: 0 20px 16px;
                     overflow-y: auto;
                     overscroll-behavior: contain;
                 }
                 .empty {
-                    padding: 48px 20px;
+                    padding: 40px 20px;
                     color: var(--muted);
                     text-align: center;
                 }
                 .history-list {
                     display: grid;
-                    gap: 9px;
+                    gap: 8px;
                     margin: 0;
                     padding: 0;
                     list-style: none;
@@ -533,58 +552,49 @@
                 .history-item {
                     display: grid;
                     grid-template-columns: minmax(0, 1fr) auto;
+                    align-items: center;
                     gap: 14px;
-                    padding: 13px;
+                    padding: 12px 13px;
                     border: 1px solid var(--border);
-                    border-radius: 12px;
+                    border-radius: var(--radius-md);
                     background: var(--surface-soft);
                 }
                 .history-text {
                     min-width: 0;
                 }
                 .history-styled,
-                .history-normal {
+                .history-meta {
                     overflow: hidden;
                     text-overflow: ellipsis;
                     white-space: nowrap;
                 }
                 .history-styled {
-                    font-weight: 700;
-                }
-                .history-normal {
-                    margin-top: 2px;
-                    color: var(--muted);
-                    font-size: 0.82rem;
+                    font-weight: 600;
                 }
                 .history-meta {
-                    margin-top: 5px;
+                    margin-top: 2px;
                     color: var(--muted);
-                    font-size: 0.7rem;
+                    font-size: 0.74rem;
                 }
                 .history-actions {
                     display: flex;
-                    align-items: center;
-                    gap: 5px;
+                    gap: 4px;
                 }
                 .text-button {
-                    min-height: 34px;
+                    min-height: 32px;
                     padding: 0 9px;
+                    border-radius: 8px;
                     background: transparent;
                     color: var(--muted);
-                    font-size: 0.75rem;
-                    font-weight: 700;
+                    font-size: 0.76rem;
+                    font-weight: 650;
                 }
-                .text-button:hover {
+                .text-button:hover:not(:disabled) {
                     background: var(--primary-soft);
                     color: var(--text);
                 }
-                .text-button.danger:hover {
+                .text-button.danger:hover:not(:disabled) {
                     color: var(--danger);
-                }
-                .history-footer {
-                    justify-content: flex-end;
-                    padding: 14px 20px 20px;
-                    border-top: 1px solid var(--border);
                 }
 
                 .toast {
@@ -593,13 +603,13 @@
                     left: 50%;
                     bottom: max(22px, env(safe-area-inset-bottom));
                     max-width: calc(100% - 32px);
-                    padding: 11px 16px;
-                    border-radius: 11px;
+                    padding: 10px 16px;
+                    border-radius: 10px;
                     background: var(--text);
                     box-shadow: 0 10px 30px rgb(0 0 0 / 0.22);
-                    color: var(--surface-solid);
+                    color: var(--surface);
                     font-size: 0.84rem;
-                    font-weight: 700;
+                    font-weight: 650;
                     opacity: 0;
                     pointer-events: none;
                     transform: translate(-50%, 12px);
@@ -618,65 +628,72 @@
                         transform: translateY(8px) scale(0.98);
                     }
                 }
+                @keyframes pop {
+                    50% {
+                        transform: scale(1.3);
+                    }
+                }
 
-                @media (max-width: 760px) {
-                    body {
-                        padding: 0;
-                        background: var(--bg);
-                    }
+                /* Desktop: fill the viewport, editors scroll internally */
+                @media (min-width: 1024px) and (min-height: 560px) {
                     .app {
-                        min-height: 100vh;
-                        min-height: 100dvh;
-                        padding: 20px 16px
-                            max(24px, env(safe-area-inset-bottom));
-                        border: 0;
-                        border-radius: 0;
-                        box-shadow: none;
-                        backdrop-filter: none;
+                        height: calc(
+                            100dvh -
+                                max(var(--gap), env(safe-area-inset-top)) -
+                                max(var(--gap), env(safe-area-inset-bottom))
+                        );
                     }
-                    .topbar {
-                        margin-bottom: 22px;
+                    textarea {
+                        min-height: 0;
                     }
-                    .controls {
-                        grid-template-columns: 1fr;
-                    }
-                    .privacy-note {
-                        min-height: auto;
-                        padding: 0;
-                    }
+                }
+
+                /* Tablet: styles become a horizontal strip above the editors */
+                @media (max-width: 1023px) {
                     .workspace {
-                        grid-template-columns: 1fr;
-                        gap: 11px;
+                        grid-template-columns: minmax(0, 1fr);
+                    }
+                    .styles {
+                        padding-bottom: 0;
+                    }
+                    .style-list {
+                        display: flex;
+                        padding-bottom: 12px;
+                        scroll-snap-type: x proximity;
+                        scroll-padding-inline: 8px;
+                    }
+                    .style-option {
+                        flex: 0 0 168px;
+                        scroll-snap-align: start;
+                    }
+                    textarea {
+                        min-height: max(280px, 45dvh);
+                    }
+                }
+
+                @media (max-width: 720px) {
+                    :root {
+                        --gap: 12px;
+                    }
+                    .editors {
+                        grid-template-columns: minmax(0, 1fr);
                     }
                     .direction {
+                        height: 24px;
                         transform: rotate(90deg);
                     }
                     textarea {
-                        min-height: 190px;
+                        min-height: 200px;
                     }
-                    .shortcut {
-                        text-align: left;
+                    .history-label {
+                        display: none;
                     }
                 }
 
                 @media (max-width: 460px) {
-                    .eyebrow {
-                        display: none;
-                    }
-                    .intro h2 {
-                        font-size: 1.7rem;
-                    }
-                    .actions {
-                        display: grid;
-                        grid-template-columns: 1fr 1fr;
-                    }
-                    .actions .primary-button {
-                        width: 100%;
-                        margin: 0;
-                        grid-column: 1 / -1;
-                    }
                     .history-item {
                         grid-template-columns: 1fr;
+                        gap: 6px;
                     }
                     .history-actions {
                         justify-content: flex-end;
@@ -701,6 +718,10 @@
                         background: ButtonText;
                         color: ButtonFace;
                     }
+                    .style-option:has(input:checked),
+                    .theme-switch label:has(input:checked) {
+                        outline: 2px solid Highlight;
+                    }
                 }
             }
 
@@ -720,85 +741,121 @@
         </style>
     </head>
     <body>
-        <main class="app">
+        <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+            <symbol id="i-sun" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4" />
+                <path
+                    d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+            </symbol>
+            <symbol id="i-moon" viewBox="0 0 24 24">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </symbol>
+            <symbol id="i-auto" viewBox="0 0 24 24">
+                <rect width="20" height="14" x="2" y="3" rx="2" />
+                <path d="M8 21h8M12 17v4" />
+            </symbol>
+            <symbol id="i-copy" viewBox="0 0 24 24">
+                <rect width="14" height="14" x="8" y="8" rx="2" />
+                <path
+                    d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                />
+            </symbol>
+            <symbol id="i-check" viewBox="0 0 24 24">
+                <path d="M20 6 9 17l-5-5" />
+            </symbol>
+            <symbol id="i-x" viewBox="0 0 24 24">
+                <path d="M18 6 6 18M6 6l12 12" />
+            </symbol>
+            <symbol id="i-history" viewBox="0 0 24 24">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5M12 7v5l3 2" />
+            </symbol>
+            <symbol id="i-arrow" viewBox="0 0 24 24">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+            </symbol>
+        </svg>
+
+        <div class="app">
             <header class="topbar">
                 <div class="brand">
                     <div class="brand-mark" aria-hidden="true">G</div>
-                    <div>
-                        <h1>Glyph</h1>
-                        <p class="eyebrow">Unicode text styler</p>
-                    </div>
+                    <h1>Glyph</h1>
                 </div>
                 <button
-                    class="icon-button"
-                    id="themeButton"
+                    class="button"
+                    id="historyButton"
                     type="button"
-                    aria-label="Theme: system. Change theme"
-                    title="Change theme"
+                    aria-haspopup="dialog"
+                    aria-controls="historyDialog"
+                    aria-label="History"
                 >
-                    <svg
-                        id="themeIcon"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                    >
-                        <path
-                            d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.91-.1-1.35A6 6 0 0 1 13.35 3.1C12.91 3.04 12.46 3 12 3Z"
-                        />
-                    </svg>
+                    <svg aria-hidden="true"><use href="#i-history" /></svg>
+                    <span class="history-label">History</span>
+                    <span class="badge" id="historyCount"></span>
                 </button>
+                <fieldset class="theme-switch" id="themeSwitch">
+                    <legend class="sr-only">Theme</legend>
+                    <label title="Light">
+                        <input
+                            class="sr-only"
+                            type="radio"
+                            name="theme"
+                            value="light"
+                        />
+                        <svg aria-hidden="true"><use href="#i-sun" /></svg>
+                        <span class="sr-only">Light</span>
+                    </label>
+                    <label title="Dark">
+                        <input
+                            class="sr-only"
+                            type="radio"
+                            name="theme"
+                            value="dark"
+                        />
+                        <svg aria-hidden="true"><use href="#i-moon" /></svg>
+                        <span class="sr-only">Dark</span>
+                    </label>
+                    <label title="Auto (match system)">
+                        <input
+                            class="sr-only"
+                            type="radio"
+                            name="theme"
+                            value="system"
+                            checked
+                        />
+                        <svg aria-hidden="true"><use href="#i-auto" /></svg>
+                        <span class="sr-only">Auto</span>
+                    </label>
+                </fieldset>
             </header>
 
-            <section class="intro" aria-labelledby="page-title">
-                <h2 id="page-title">Make your words <span>stand out.</span></h2>
-                <p>
-                    Turn everyday text into copy-ready Unicode characters. Edit
-                    either side and see the result instantly.
-                </p>
-            </section>
+            <main class="workspace">
+                <section
+                    class="panel styles"
+                    role="radiogroup"
+                    aria-labelledby="styleTitle"
+                >
+                    <h2 class="panel-title" id="styleTitle">Style</h2>
+                    <div class="style-list" id="styleList"></div>
+                </section>
 
-            <section aria-label="Text converter">
-                <div class="controls">
-                    <div>
-                        <label for="styleSelect">Character style</label>
-                        <select id="styleSelect">
-                            <option value="squared">🅰 Squared letters</option>
-                            <option value="double">𝔸 Double-struck</option>
-                            <option value="bold">𝐀 Mathematical bold</option>
-                            <option value="monospace">𝙰 Monospace</option>
-                        </select>
-                    </div>
-                    <p class="privacy-note" title="No text is sent to a server">
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                        >
-                            <path
-                                d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"
-                            />
-                            <path d="m9 12 2 2 4-4" />
-                        </svg>
-                        Private by design
-                    </p>
-                </div>
-
-                <div class="workspace">
+                <section class="panel editors" aria-label="Text converter">
                     <div class="field">
                         <div class="field-head">
-                            <label class="label" for="plainText"
-                                >Plain text</label
+                            <label for="plainText">Plain</label>
+                            <output id="plainCount" for="plainText"></output>
+                            <button
+                                class="button"
+                                id="clearButton"
+                                type="button"
+                                disabled
                             >
-                            <output id="plainCount" for="plainText"
-                                >0 characters · 0 words</output
-                            >
+                                <svg aria-hidden="true">
+                                    <use href="#i-x" />
+                                </svg>
+                                Clear
+                            </button>
                         </div>
                         <div class="textarea-shell">
                             <textarea
@@ -815,57 +872,28 @@
                                 data-copy="plainText"
                                 disabled
                             >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke-width="2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <rect
-                                        width="14"
-                                        height="14"
-                                        x="8"
-                                        y="8"
-                                        rx="2"
-                                    />
-                                    <path
-                                        d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
-                                    />
+                                <svg aria-hidden="true">
+                                    <use href="#i-copy" />
                                 </svg>
-                                Copy
+                                <span>Copy</span>
                             </button>
                         </div>
                     </div>
 
                     <div class="direction" aria-hidden="true">
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        >
-                            <path d="M5 12h14M13 6l6 6-6 6" />
-                        </svg>
+                        <svg><use href="#i-arrow" /></svg>
                     </div>
 
                     <div class="field">
                         <div class="field-head">
-                            <label class="label" for="styledText"
-                                >Styled text</label
-                            >
-                            <output id="styledCount" for="styledText"
-                                >0 characters · 0 words</output
-                            >
+                            <label for="styledText">Styled</label>
+                            <output id="styledCount" for="styledText"></output>
                         </div>
                         <div class="textarea-shell">
                             <textarea
                                 id="styledText"
-                                maxlength="200000"
-                                placeholder="Your styled text appears here…"
+                                maxlength="400000"
+                                placeholder="…or paste styled text to convert it back"
                                 autocomplete="off"
                                 autocapitalize="off"
                                 spellcheck="false"
@@ -874,122 +902,33 @@
                                 class="copy-button"
                                 type="button"
                                 data-copy="styledText"
+                                aria-keyshortcuts="Control+Enter Meta+Enter"
                                 disabled
                             >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke-width="2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <rect
-                                        width="14"
-                                        height="14"
-                                        x="8"
-                                        y="8"
-                                        rx="2"
-                                    />
-                                    <path
-                                        d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
-                                    />
+                                <svg aria-hidden="true">
+                                    <use href="#i-copy" />
                                 </svg>
-                                Copy
+                                <span>Copy</span>
+                                <kbd id="shortcutKey" aria-hidden="true"
+                                    >Ctrl ↵</kbd
+                                >
                             </button>
                         </div>
                     </div>
-                </div>
-
-                <div class="actions">
-                    <button
-                        class="secondary-button"
-                        id="clearButton"
-                        type="button"
-                        disabled
-                    >
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                        >
-                            <path
-                                d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"
-                            />
-                        </svg>
-                        Clear
-                    </button>
-                    <button
-                        class="secondary-button"
-                        id="historyButton"
-                        type="button"
-                        aria-haspopup="dialog"
-                        aria-controls="historyDialog"
-                    >
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                        >
-                            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-                            <path d="M3 3v5h5M12 7v5l3 2" />
-                        </svg>
-                        History
-                        <span id="historyCount" aria-hidden="true"></span>
-                    </button>
-                    <button
-                        class="primary-button"
-                        id="shareButton"
-                        type="button"
-                        disabled
-                    >
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                        >
-                            <circle cx="18" cy="5" r="3" />
-                            <circle cx="6" cy="12" r="3" />
-                            <circle cx="18" cy="19" r="3" />
-                            <path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4" />
-                        </svg>
-                        Share styled text
-                    </button>
-                </div>
-                <p class="shortcut">
-                    Quick copy: <kbd id="shortcutKey">Ctrl</kbd> +
-                    <kbd>Enter</kbd>
-                </p>
-            </section>
-        </main>
+                </section>
+            </main>
+        </div>
 
         <dialog id="historyDialog" aria-labelledby="historyTitle">
             <div class="dialog-head">
                 <h2 id="historyTitle">Recent copies</h2>
                 <button
-                    class="icon-button"
+                    class="button icon-only"
                     id="closeHistory"
                     type="button"
                     aria-label="Close history"
                 >
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        aria-hidden="true"
-                    >
-                        <path d="M18 6 6 18M6 6l12 12" />
-                    </svg>
+                    <svg aria-hidden="true"><use href="#i-x" /></svg>
                 </button>
             </div>
             <div class="dialog-body">
@@ -998,7 +937,7 @@
                 </p>
                 <ol class="history-list" id="historyList"></ol>
             </div>
-            <div class="history-footer">
+            <div class="dialog-foot">
                 <button
                     class="text-button danger"
                     id="clearHistory"
@@ -1025,19 +964,18 @@
         <script type="module">
             const $ = (selector, root = document) =>
                 root.querySelector(selector);
-            const $$ = (selector, root = document) => [
-                ...root.querySelectorAll(selector),
-            ];
 
             const elements = {
                 plain: $("#plainText"),
                 styled: $("#styledText"),
-                style: $("#styleSelect"),
+                styleList: $("#styleList"),
                 plainCount: $("#plainCount"),
                 styledCount: $("#styledCount"),
                 clear: $("#clearButton"),
-                share: $("#shareButton"),
-                theme: $("#themeButton"),
+                copyPlain: $("[data-copy='plainText']"),
+                copyStyled: $("[data-copy='styledText']"),
+                themeSwitch: $("#themeSwitch"),
+                themeColor: $("meta[name='theme-color']"),
                 dialog: $("#historyDialog"),
                 historyButton: $("#historyButton"),
                 historyList: $("#historyList"),
@@ -1054,19 +992,11 @@
                 history: "glyph:history",
             });
             const MAX_HISTORY = 15;
-            const VALID_STYLES = new Set([
-                "squared",
-                "double",
-                "bold",
-                "monospace",
-            ]);
-            const STYLE_NAMES = Object.freeze({
-                squared: "Squared",
-                double: "Double-struck",
-                bold: "Bold",
-                monospace: "Monospace",
-            });
-            const THEMES = ["system", "light", "dark"];
+            const PREVIEW_LENGTH = 40;
+            const PREVIEW_SAMPLE = "Hello World 123";
+            const DEFAULT_STYLE = "bold";
+            const THEMES = ["light", "dark", "system"];
+            const darkQuery = matchMedia("(prefers-color-scheme: dark)");
 
             const safeStorage = {
                 get(key) {
@@ -1083,188 +1013,303 @@
                 },
             };
 
-            const rangeMap = (
-                upperStart,
-                lowerStart,
-                digitStart,
-                exceptions = {},
-            ) => {
-                const map = new Map(Object.entries(exceptions));
-                for (let index = 0; index < 26; index += 1) {
-                    const upper = String.fromCharCode(65 + index);
-                    const lower = String.fromCharCode(97 + index);
-                    if (!map.has(upper))
-                        map.set(
-                            upper,
-                            String.fromCodePoint(upperStart + index),
-                        );
-                    if (!map.has(lower))
-                        map.set(
-                            lower,
-                            String.fromCodePoint(lowerStart + index),
-                        );
-                }
-                if (digitStart)
-                    for (let index = 0; index < 10; index += 1)
-                        map.set(
-                            String(index),
-                            String.fromCodePoint(digitStart + index),
-                        );
+            // ---- Character maps -------------------------------------------
+
+            const UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            const LOWER = "abcdefghijklmnopqrstuvwxyz";
+
+            /** Builds a plain → styled map from consecutive code point ranges. */
+            function alphabet({ upper, lower, digits, extra = {} }) {
+                const map = new Map();
+                const addRange = (letters, start) =>
+                    [...letters].forEach((letter, index) =>
+                        map.set(letter, String.fromCodePoint(start + index)),
+                    );
+                if (upper) addRange(UPPER, upper);
+                if (lower) addRange(LOWER, lower);
+                if (digits) addRange("0123456789", digits);
+                for (const [plain, styled] of Object.entries(extra))
+                    map.set(plain, styled);
                 return map;
-            };
+            }
 
-            const squared = new Map(
-                [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((letter, index) => [
-                    letter,
-                    String.fromCodePoint(0x1f170 + index),
+            const circledDigits = Object.fromEntries(
+                [..."123456789"].map((digit, index) => [
+                    digit,
+                    String.fromCodePoint(0x2460 + index),
                 ]),
             );
-            const maps = new Map([
-                ["squared", squared],
-                [
-                    "double",
-                    rangeMap(0x1d538, 0x1d552, 0x1d7d8, {
-                        C: "ℂ",
-                        H: "ℍ",
-                        N: "ℕ",
-                        P: "ℙ",
-                        Q: "ℚ",
-                        R: "ℝ",
-                        Z: "ℤ",
+
+            /**
+             * Each style either maps characters (`map`) or appends a
+             * combining mark to every grapheme (`mark`).
+             */
+            const STYLES = [
+                {
+                    id: "bold",
+                    name: "Bold",
+                    map: alphabet({
+                        upper: 0x1d400,
+                        lower: 0x1d41a,
+                        digits: 0x1d7ce,
                     }),
-                ],
-                ["bold", rangeMap(0x1d400, 0x1d41a, 0x1d7ce)],
-                ["monospace", rangeMap(0x1d670, 0x1d68a, 0x1d7f6)],
-            ]);
-            const reverseMaps = new Map(
-                [...maps].map(([name, map]) => [
-                    name,
-                    new Map([...map].map(([plain, styled]) => [styled, plain])),
-                ]),
-            );
+                },
+                {
+                    id: "italic",
+                    name: "Italic",
+                    map: alphabet({
+                        upper: 0x1d434,
+                        lower: 0x1d44e,
+                        extra: { h: "ℎ" },
+                    }),
+                },
+                {
+                    id: "boldItalic",
+                    name: "Bold italic",
+                    map: alphabet({ upper: 0x1d468, lower: 0x1d482 }),
+                },
+                {
+                    id: "sansBold",
+                    name: "Sans bold",
+                    map: alphabet({
+                        upper: 0x1d5d4,
+                        lower: 0x1d5ee,
+                        digits: 0x1d7ec,
+                    }),
+                },
+                {
+                    id: "sansItalic",
+                    name: "Sans italic",
+                    map: alphabet({ upper: 0x1d608, lower: 0x1d622 }),
+                },
+                {
+                    id: "script",
+                    name: "Script",
+                    map: alphabet({
+                        upper: 0x1d49c,
+                        lower: 0x1d4b6,
+                        extra: {
+                            B: "ℬ",
+                            E: "ℰ",
+                            F: "ℱ",
+                            H: "ℋ",
+                            I: "ℐ",
+                            L: "ℒ",
+                            M: "ℳ",
+                            R: "ℛ",
+                            e: "ℯ",
+                            g: "ℊ",
+                            o: "ℴ",
+                        },
+                    }),
+                },
+                {
+                    id: "boldScript",
+                    name: "Bold script",
+                    map: alphabet({ upper: 0x1d4d0, lower: 0x1d4ea }),
+                },
+                {
+                    id: "fraktur",
+                    name: "Fraktur",
+                    map: alphabet({
+                        upper: 0x1d504,
+                        lower: 0x1d51e,
+                        extra: { C: "ℭ", H: "ℌ", I: "ℑ", R: "ℜ", Z: "ℨ" },
+                    }),
+                },
+                {
+                    id: "double",
+                    name: "Double-struck",
+                    map: alphabet({
+                        upper: 0x1d538,
+                        lower: 0x1d552,
+                        digits: 0x1d7d8,
+                        extra: {
+                            C: "ℂ",
+                            H: "ℍ",
+                            N: "ℕ",
+                            P: "ℙ",
+                            Q: "ℚ",
+                            R: "ℝ",
+                            Z: "ℤ",
+                        },
+                    }),
+                },
+                {
+                    id: "monospace",
+                    name: "Monospace",
+                    map: alphabet({
+                        upper: 0x1d670,
+                        lower: 0x1d68a,
+                        digits: 0x1d7f6,
+                    }),
+                },
+                {
+                    id: "fullwidth",
+                    name: "Fullwidth",
+                    map: alphabet({
+                        upper: 0xff21,
+                        lower: 0xff41,
+                        digits: 0xff10,
+                        extra: { "!": "！", "?": "？", ".": "．", ",": "，" },
+                    }),
+                },
+                {
+                    id: "smallCaps",
+                    name: "Small caps",
+                    map: new Map(
+                        [...LOWER].map((letter, index) => [
+                            letter,
+                            [..."ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ"][index],
+                        ]),
+                    ),
+                },
+                {
+                    id: "circled",
+                    name: "Circled",
+                    map: alphabet({
+                        upper: 0x24b6,
+                        lower: 0x24d0,
+                        extra: { 0: "⓪", ...circledDigits },
+                    }),
+                },
+                {
+                    id: "circledNegative",
+                    name: "Circled negative",
+                    map: alphabet({ upper: 0x1f150 }),
+                },
+                {
+                    id: "squaredOutline",
+                    name: "Squared",
+                    map: alphabet({ upper: 0x1f130 }),
+                },
+                {
+                    id: "squared",
+                    name: "Squared negative",
+                    map: alphabet({ upper: 0x1f170 }),
+                },
+                { id: "strike", name: "Strikethrough", mark: "̶" },
+                { id: "underline", name: "Underline", mark: "̲" },
+            ];
+            const STYLE_BY_ID = new Map(STYLES.map((style) => [style.id, style]));
 
-            let history = [];
-            let toastTimer;
-            let saveTimer;
-            let theme = "system";
+            // Any styled character from any style decodes back to plain text,
+            // so pasted text converts correctly regardless of the active style.
+            const REVERSE_MAP = new Map(
+                STYLES.flatMap((style) =>
+                    style.map
+                        ? [...style.map].map(([plain, styled]) => [
+                              styled,
+                              plain,
+                          ])
+                        : [],
+                ),
+            );
+            const MARKS = new RegExp(
+                `[${STYLES.flatMap((style) => style.mark ?? []).join("")}]`,
+                "gu",
+            );
 
             const segmenter =
                 "Segmenter" in Intl
                     ? new Intl.Segmenter(undefined, { granularity: "grapheme" })
                     : null;
-            const characterCount = (text) =>
+            const graphemes = (text) =>
                 segmenter
-                    ? [...segmenter.segment(text)].length
-                    : [...text].length;
-            const wordCount = (text) =>
-                text.trim() ? text.trim().split(/\s+/u).length : 0;
-            const formatCount = (text) => {
-                const characters = characterCount(text);
-                const words = wordCount(text);
-                return `${characters.toLocaleString()} ${characters === 1 ? "character" : "characters"} · ${words.toLocaleString()} ${words === 1 ? "word" : "words"}`;
-            };
+                    ? Array.from(segmenter.segment(text), (part) => part.segment)
+                    : [...text];
 
-            function convertForward(text) {
-                const map = maps.get(elements.style.value);
-                return [...text]
-                    .map(
-                        (character) =>
-                            map.get(
-                                elements.style.value === "squared"
-                                    ? character.toUpperCase()
-                                    : character,
-                            ) ?? character,
-                    )
-                    .join("");
+            function convert(text, style) {
+                if (style.mark)
+                    return graphemes(text)
+                        .map((part) =>
+                            /^\s+$/u.test(part) && part !== " "
+                                ? part
+                                : part + style.mark,
+                        )
+                        .join("");
+                // Case-limited styles (e.g. squared, small caps) fall back to
+                // the other case so every letter gets styled.
+                return Array.from(
+                    text,
+                    (character) =>
+                        style.map.get(character) ??
+                        style.map.get(character.toUpperCase()) ??
+                        style.map.get(character.toLowerCase()) ??
+                        character,
+                ).join("");
             }
 
-            function convertReverse(text) {
-                const map = reverseMaps.get(elements.style.value);
-                return [...text]
-                    .map((character) => map.get(character) ?? character)
-                    .join("");
+            const decode = (text) =>
+                Array.from(
+                    text.replace(MARKS, ""),
+                    (character) => REVERSE_MAP.get(character) ?? character,
+                ).join("");
+
+            // ---- State ----------------------------------------------------
+
+            let styleId = DEFAULT_STYLE;
+            let theme = "system";
+            let history = [];
+            let previewSample = null;
+            let toastTimer;
+            let saveTimer;
+            const previews = new Map();
+            const currentStyle = () => STYLE_BY_ID.get(styleId);
+
+            // ---- Rendering ------------------------------------------------
+
+            const formatCount = (text) => {
+                const characters = graphemes(text).length;
+                const words = text.trim() ? text.trim().split(/\s+/u).length : 0;
+                return `${characters.toLocaleString()} ${characters === 1 ? "char" : "chars"} · ${words.toLocaleString()} ${words === 1 ? "word" : "words"}`;
+            };
+
+            function renderStyleOptions() {
+                const fragment = document.createDocumentFragment();
+                for (const style of STYLES) {
+                    const option = document.createElement("label");
+                    option.className = "style-option";
+                    const input = document.createElement("input");
+                    Object.assign(input, {
+                        type: "radio",
+                        name: "style",
+                        value: style.id,
+                        className: "sr-only",
+                    });
+                    const name = document.createElement("span");
+                    name.className = "style-name";
+                    name.textContent = style.name;
+                    const preview = document.createElement("span");
+                    preview.className = "style-preview";
+                    preview.setAttribute("aria-hidden", "true");
+                    option.append(input, name, preview);
+                    fragment.append(option);
+                    previews.set(style.id, preview);
+                }
+                elements.styleList.append(fragment);
+            }
+
+            function renderPreviews() {
+                const sample =
+                    graphemes(elements.plain.value.replace(/\s+/gu, " ").trim())
+                        .slice(0, PREVIEW_LENGTH)
+                        .join("") || PREVIEW_SAMPLE;
+                if (sample === previewSample) return;
+                previewSample = sample;
+                for (const [id, preview] of previews)
+                    preview.textContent = convert(sample, STYLE_BY_ID.get(id));
             }
 
             function updateUI() {
-                elements.plainCount.value = formatCount(elements.plain.value);
-                elements.styledCount.value = formatCount(elements.styled.value);
                 const hasPlain = Boolean(elements.plain.value);
                 const hasStyled = Boolean(elements.styled.value);
+                elements.plainCount.value = formatCount(elements.plain.value);
+                elements.styledCount.value = formatCount(elements.styled.value);
                 elements.clear.disabled = !hasPlain && !hasStyled;
-                elements.share.disabled = !hasStyled;
-                $("[data-copy='plainText']").disabled = !hasPlain;
-                $("[data-copy='styledText']").disabled = !hasStyled;
-            }
-
-            function scheduleTextSave() {
-                clearTimeout(saveTimer);
-                saveTimer = setTimeout(
-                    () => safeStorage.set(STORAGE.text, elements.plain.value),
-                    250,
-                );
-            }
-
-            function showToast(message) {
-                clearTimeout(toastTimer);
-                elements.toast.textContent = message;
-                elements.toast.dataset.visible = "true";
-                toastTimer = setTimeout(() => {
-                    elements.toast.dataset.visible = "false";
-                }, 2200);
-            }
-
-            async function copyText(text) {
-                if (!text) return false;
-                try {
-                    await navigator.clipboard.writeText(text);
-                    return true;
-                } catch {
-                    const helper = document.createElement("textarea");
-                    helper.value = text;
-                    helper.setAttribute("readonly", "");
-                    helper.style.cssText =
-                        "position:fixed;opacity:0;pointer-events:none";
-                    document.body.append(helper);
-                    helper.select();
-                    const copied = document.execCommand("copy");
-                    helper.remove();
-                    return copied;
-                }
-            }
-
-            function normalizeHistory(value) {
-                if (!Array.isArray(value)) return [];
-                return value
-                    .filter(
-                        (entry) =>
-                            entry &&
-                            typeof entry.plain === "string" &&
-                            typeof entry.styled === "string" &&
-                            VALID_STYLES.has(entry.style) &&
-                            Number.isFinite(entry.created),
-                    )
-                    .slice(0, MAX_HISTORY);
-            }
-
-            function saveHistory() {
-                safeStorage.set(STORAGE.history, JSON.stringify(history));
-                renderHistory();
-            }
-
-            function addHistory() {
-                if (
-                    !elements.styled.value ||
-                    history[0]?.styled === elements.styled.value
-                )
-                    return;
-                history.unshift({
-                    plain: elements.plain.value,
-                    styled: elements.styled.value,
-                    style: elements.style.value,
-                    created: Date.now(),
-                });
-                history = history.slice(0, MAX_HISTORY);
-                saveHistory();
+                elements.copyPlain.disabled = !hasPlain;
+                elements.copyStyled.disabled = !hasStyled;
+                renderPreviews();
             }
 
             const relativeTime = new Intl.RelativeTimeFormat(undefined, {
@@ -1297,15 +1342,11 @@
             }
 
             function renderHistory() {
-                elements.historyList.replaceChildren();
                 elements.historyEmpty.hidden = history.length > 0;
                 elements.clearHistory.disabled = history.length === 0;
-                elements.historyCount.textContent = history.length
-                    ? `(${history.length})`
-                    : "";
+                elements.historyCount.textContent = history.length || "";
 
-                const fragment = document.createDocumentFragment();
-                history.forEach((entry, index) => {
+                const items = history.map((entry, index) => {
                     const item = document.createElement("li");
                     item.className = "history-item";
                     item.dataset.index = String(index);
@@ -1314,16 +1355,11 @@
                     text.className = "history-text";
                     const styled = document.createElement("div");
                     styled.className = "history-styled";
-                    styled.textContent = entry.styled;
-                    styled.title = entry.styled;
-                    const plain = document.createElement("div");
-                    plain.className = "history-normal";
-                    plain.textContent = entry.plain;
-                    plain.title = entry.plain;
+                    styled.textContent = styled.title = entry.styled;
                     const meta = document.createElement("div");
                     meta.className = "history-meta";
-                    meta.textContent = `${STYLE_NAMES[entry.style]} · ${formatTime(entry.created)}`;
-                    text.append(styled, plain, meta);
+                    meta.textContent = `${STYLE_BY_ID.get(entry.style).name} · ${formatTime(entry.created)}`;
+                    text.append(styled, meta);
 
                     const actions = document.createElement("div");
                     actions.className = "history-actions";
@@ -1333,78 +1369,190 @@
                         makeButton("Delete", "delete", true),
                     );
                     item.append(text, actions);
-                    fragment.append(item);
+                    return item;
                 });
-                elements.historyList.append(fragment);
+                elements.historyList.replaceChildren(...items);
+            }
+
+            function showToast(message) {
+                clearTimeout(toastTimer);
+                elements.toast.textContent = message;
+                elements.toast.dataset.visible = "true";
+                toastTimer = setTimeout(() => {
+                    elements.toast.dataset.visible = "false";
+                }, 2200);
+            }
+
+            function flashCopied(button) {
+                const icon = $("use", button);
+                const label = $("span", button);
+                clearTimeout(button.copiedTimer);
+                button.dataset.copied = "";
+                icon.setAttribute("href", "#i-check");
+                label.textContent = "Copied";
+                button.copiedTimer = setTimeout(() => {
+                    delete button.dataset.copied;
+                    icon.setAttribute("href", "#i-copy");
+                    label.textContent = "Copy";
+                }, 1400);
+            }
+
+            // ---- Actions --------------------------------------------------
+
+            async function copyText(text) {
+                if (!text) return false;
+                try {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                } catch {
+                    const helper = document.createElement("textarea");
+                    helper.value = text;
+                    helper.setAttribute("readonly", "");
+                    helper.style.cssText =
+                        "position:fixed;opacity:0;pointer-events:none";
+                    document.body.append(helper);
+                    helper.select();
+                    const copied = document.execCommand("copy");
+                    helper.remove();
+                    return copied;
+                }
+            }
+
+            async function copyField(field) {
+                const button =
+                    field === elements.styled
+                        ? elements.copyStyled
+                        : elements.copyPlain;
+                if (!(await copyText(field.value))) {
+                    showToast("Could not access the clipboard");
+                    return;
+                }
+                if (field === elements.styled) addHistory();
+                flashCopied(button);
+            }
+
+            function setPlainText(text) {
+                elements.plain.value = text;
+                elements.styled.value = convert(text, currentStyle());
+                scheduleTextSave();
+                updateUI();
+            }
+
+            function setStyle(id) {
+                styleId = STYLE_BY_ID.has(id) ? id : DEFAULT_STYLE;
+                elements.styleList.querySelector(
+                    `input[value="${styleId}"]`,
+                ).checked = true;
+                safeStorage.set(STORAGE.style, styleId);
+                elements.styled.value = convert(
+                    elements.plain.value,
+                    currentStyle(),
+                );
+                updateUI();
+            }
+
+            function scrollStyleIntoView() {
+                const option = elements.styleList.querySelector(
+                    "input:checked",
+                ).parentElement;
+                elements.styleList.scrollTo({
+                    top: option.offsetTop - 8,
+                    left: option.offsetLeft - 8,
+                });
+            }
+
+            function scheduleTextSave() {
+                clearTimeout(saveTimer);
+                saveTimer = setTimeout(
+                    () => safeStorage.set(STORAGE.text, elements.plain.value),
+                    250,
+                );
+            }
+
+            function normalizeHistory(value) {
+                if (!Array.isArray(value)) return [];
+                return value
+                    .filter(
+                        (entry) =>
+                            entry &&
+                            typeof entry.plain === "string" &&
+                            typeof entry.styled === "string" &&
+                            STYLE_BY_ID.has(entry.style) &&
+                            Number.isFinite(entry.created),
+                    )
+                    .slice(0, MAX_HISTORY);
+            }
+
+            function saveHistory() {
+                safeStorage.set(STORAGE.history, JSON.stringify(history));
+                renderHistory();
+            }
+
+            function addHistory() {
+                const styled = elements.styled.value;
+                if (!styled || history[0]?.styled === styled) return;
+                history = [
+                    {
+                        plain: elements.plain.value,
+                        styled,
+                        style: styleId,
+                        created: Date.now(),
+                    },
+                    ...history.filter((entry) => entry.styled !== styled),
+                ].slice(0, MAX_HISTORY);
+                saveHistory();
+            }
+
+            function syncThemeColor() {
+                const dark =
+                    theme === "dark" ||
+                    (theme === "system" && darkQuery.matches);
+                elements.themeColor.content = dark ? "#11101a" : "#f7f7fb";
             }
 
             function applyTheme(nextTheme) {
                 theme = THEMES.includes(nextTheme) ? nextTheme : "system";
                 document.documentElement.dataset.theme = theme;
-                elements.theme.setAttribute(
-                    "aria-label",
-                    `Theme: ${theme}. Change theme`,
-                );
-                elements.theme.title = `Theme: ${theme}`;
+                elements.themeSwitch.querySelector(
+                    `input[value="${theme}"]`,
+                ).checked = true;
                 safeStorage.set(STORAGE.theme, theme);
+                syncThemeColor();
             }
 
-            elements.plain.addEventListener("input", () => {
-                elements.styled.value = convertForward(elements.plain.value);
-                updateUI();
-                scheduleTextSave();
-            });
+            // ---- Events ---------------------------------------------------
+
+            elements.plain.addEventListener("input", () =>
+                setPlainText(elements.plain.value),
+            );
 
             elements.styled.addEventListener("input", () => {
-                elements.plain.value = convertReverse(elements.styled.value);
-                updateUI();
+                elements.plain.value = decode(elements.styled.value);
                 scheduleTextSave();
-            });
-
-            elements.style.addEventListener("change", () => {
-                elements.styled.value = convertForward(elements.plain.value);
-                safeStorage.set(STORAGE.style, elements.style.value);
                 updateUI();
             });
 
-            $$("[data-copy]").forEach((button) =>
-                button.addEventListener("click", async () => {
-                    const field = document.getElementById(button.dataset.copy);
-                    if (await copyText(field.value)) {
-                        if (field === elements.styled) addHistory();
-                        showToast(
-                            `${field === elements.styled ? "Styled" : "Plain"} text copied`,
-                        );
-                    } else showToast("Could not access the clipboard");
-                }),
+            elements.styleList.addEventListener("change", (event) =>
+                setStyle(event.target.value),
+            );
+
+            elements.themeSwitch.addEventListener("change", (event) =>
+                applyTheme(event.target.value),
+            );
+            darkQuery.addEventListener("change", syncThemeColor);
+
+            elements.copyPlain.addEventListener("click", () =>
+                copyField(elements.plain),
+            );
+            elements.copyStyled.addEventListener("click", () =>
+                copyField(elements.styled),
             );
 
             elements.clear.addEventListener("click", () => {
-                elements.plain.value = "";
-                elements.styled.value = "";
-                safeStorage.set(STORAGE.text, "");
-                updateUI();
+                setPlainText("");
                 elements.plain.focus();
-                showToast("Text cleared");
             });
 
-            elements.share.addEventListener("click", async () => {
-                if (navigator.share) {
-                    try {
-                        await navigator.share({ text: elements.styled.value });
-                    } catch (error) {
-                        if (error.name !== "AbortError")
-                            showToast("Could not open sharing");
-                    }
-                } else if (await copyText(elements.styled.value)) {
-                    addHistory();
-                    showToast("Sharing is unavailable — text copied instead");
-                }
-            });
-
-            elements.theme.addEventListener("click", () =>
-                applyTheme(THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length]),
-            );
             elements.historyButton.addEventListener("click", () => {
                 renderHistory();
                 elements.dialog.showModal();
@@ -1413,71 +1561,54 @@
                 elements.dialog.close(),
             );
             elements.dialog.addEventListener("click", (event) => {
-                const rect = elements.dialog.getBoundingClientRect();
-                if (
-                    event.clientX < rect.left ||
-                    event.clientX > rect.right ||
-                    event.clientY < rect.top ||
-                    event.clientY > rect.bottom
-                )
-                    elements.dialog.close();
+                if (event.target === elements.dialog) elements.dialog.close();
             });
 
             elements.historyList.addEventListener("click", async (event) => {
                 const button = event.target.closest("button[data-action]");
-                const item = button?.closest(".history-item");
-                const entry = history[Number(item?.dataset.index)];
-                if (!button || !entry) return;
+                const index = Number(
+                    button?.closest(".history-item")?.dataset.index,
+                );
+                const entry = history[index];
+                if (!entry) return;
                 if (button.dataset.action === "copy") {
                     if (await copyText(entry.styled))
                         showToast("Styled text copied");
                 } else if (button.dataset.action === "use") {
-                    elements.style.value = entry.style;
                     elements.plain.value = entry.plain;
-                    elements.styled.value = convertForward(entry.plain);
-                    safeStorage.set(STORAGE.style, entry.style);
+                    setStyle(entry.style);
                     safeStorage.set(STORAGE.text, entry.plain);
-                    updateUI();
+                    scrollStyleIntoView();
                     elements.dialog.close();
                     elements.plain.focus();
-                    showToast("Loaded from history");
                 } else {
-                    history.splice(Number(item.dataset.index), 1);
+                    history.splice(index, 1);
                     saveHistory();
-                    showToast("History item deleted");
                 }
             });
 
             elements.clearHistory.addEventListener("click", () => {
                 history = [];
                 saveHistory();
-                showToast("History cleared");
             });
 
-            document.addEventListener("keydown", async (event) => {
+            document.addEventListener("keydown", (event) => {
                 if (
                     event.key === "Enter" &&
                     (event.metaKey || event.ctrlKey) &&
-                    !event.repeat
+                    !event.repeat &&
+                    !elements.dialog.open
                 ) {
                     event.preventDefault();
-                    if (await copyText(elements.styled.value)) {
-                        addHistory();
-                        showToast("Styled text copied");
-                    }
+                    if (elements.styled.value) copyField(elements.styled);
                 }
             });
 
+            // ---- Init -----------------------------------------------------
+
             function restore() {
-                const storedTheme = safeStorage.get(STORAGE.theme);
-                applyTheme(
-                    THEMES.includes(storedTheme) ? storedTheme : "system",
-                );
-                const storedStyle = safeStorage.get(STORAGE.style);
-                if (VALID_STYLES.has(storedStyle))
-                    elements.style.value = storedStyle;
-                elements.plain.value = safeStorage.get(STORAGE.text) ?? "";
-                elements.styled.value = convertForward(elements.plain.value);
+                renderStyleOptions();
+                applyTheme(safeStorage.get(STORAGE.theme));
                 try {
                     history = normalizeHistory(
                         JSON.parse(safeStorage.get(STORAGE.history) ?? "[]"),
@@ -1485,13 +1616,17 @@
                 } catch {
                     history = [];
                 }
-                $("#shortcutKey").textContent = /Mac|iPhone|iPad/u.test(
-                    navigator.userAgent,
-                )
-                    ? "⌘"
-                    : "Ctrl";
-                updateUI();
+                elements.plain.value = safeStorage.get(STORAGE.text) ?? "";
+                setStyle(safeStorage.get(STORAGE.style));
+                scrollStyleIntoView();
+                $("#shortcutKey").textContent =
+                    /Mac|iPhone|iPad/u.test(navigator.userAgent) ? "⌘ ↵" : "Ctrl ↵";
                 renderHistory();
+                if (matchMedia("(pointer: fine)").matches) {
+                    const end = elements.plain.value.length;
+                    elements.plain.focus();
+                    elements.plain.setSelectionRange(end, end);
+                }
             }
 
             restore();
