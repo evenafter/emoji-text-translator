@@ -68,6 +68,7 @@
                     font: inherit;
                 }
                 button {
+                    padding: 0;
                     border: 0;
                 }
             }
@@ -365,10 +366,122 @@
 
                 /* Editors */
                 .editors {
+                    display: flex;
+                    flex-direction: column;
+                    min-height: 0;
+                }
+                .editors-grid {
                     display: grid;
+                    flex: 1;
                     grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr);
                     align-items: stretch;
                     min-height: 0;
+                }
+
+                /* Tabs */
+                .tabbar {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    padding: 10px 10px 0;
+                }
+                .tab-list {
+                    display: flex;
+                    flex: 1;
+                    gap: 3px;
+                    min-width: 0;
+                    padding: 3px;
+                    border: 1px solid var(--border);
+                    border-radius: var(--radius-md);
+                    background: var(--surface-soft);
+                    overflow-x: auto;
+                    scroll-padding-inline: 3px;
+                    scrollbar-width: none;
+                }
+                .tab-list::-webkit-scrollbar {
+                    display: none;
+                }
+                .tab {
+                    display: flex;
+                    align-items: center;
+                    gap: 4px;
+                    flex: 0 0 auto;
+                    max-width: 180px;
+                    min-height: 32px;
+                    padding: 0 5px 0 10px;
+                    border: 1px solid transparent;
+                    border-radius: 8px;
+                    color: var(--muted);
+                    cursor: pointer;
+                    font-size: 0.8rem;
+                    font-weight: 600;
+                    transition:
+                        background-color 0.15s var(--ease),
+                        border-color 0.15s var(--ease),
+                        color 0.15s var(--ease);
+                }
+                .tab:hover:not([aria-selected="true"]) {
+                    background: var(--surface);
+                    color: var(--text);
+                }
+                .tab[aria-selected="true"] {
+                    border-color: var(--primary);
+                    background: var(--primary-soft);
+                    color: var(--primary);
+                }
+                .tab-label {
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+                .tab-close {
+                    display: grid;
+                    place-items: center;
+                    flex: 0 0 auto;
+                    width: 20px;
+                    height: 20px;
+                    border-radius: 6px;
+                    color: inherit;
+                    opacity: 0.55;
+                    transition:
+                        background-color 0.15s var(--ease),
+                        opacity 0.15s var(--ease);
+                }
+                .tab:hover .tab-close,
+                .tab[aria-selected="true"] .tab-close,
+                .tab-close:focus-visible {
+                    opacity: 1;
+                }
+                .tab-close:hover {
+                    background: color-mix(in srgb, currentColor 14%, transparent);
+                }
+                .tab-close svg {
+                    width: 12px;
+                    height: 12px;
+                }
+                .tab-add {
+                    display: grid;
+                    place-items: center;
+                    flex: 0 0 auto;
+                    width: 40px;
+                    height: 40px;
+                    border: 1px solid var(--border);
+                    border-radius: 10px;
+                    background: var(--surface);
+                    color: var(--muted);
+                    transition:
+                        background-color 0.15s var(--ease),
+                        border-color 0.15s var(--ease),
+                        color 0.15s var(--ease);
+                }
+                .tab-add:hover:not(:disabled) {
+                    border-color: var(--border-strong);
+                    background: var(--primary-soft);
+                    color: var(--text);
+                }
+                .tab-add svg {
+                    width: 16px;
+                    height: 16px;
                 }
                 .field {
                     display: flex;
@@ -675,8 +788,11 @@
                     :root {
                         --gap: 12px;
                     }
-                    .editors {
+                    .editors-grid {
                         grid-template-columns: minmax(0, 1fr);
+                    }
+                    .tab {
+                        max-width: 150px;
                     }
                     .direction {
                         height: 24px;
@@ -719,7 +835,8 @@
                         color: ButtonFace;
                     }
                     .style-option:has(input:checked),
-                    .theme-switch label:has(input:checked) {
+                    .theme-switch label:has(input:checked),
+                    .tab[aria-selected="true"] {
                         outline: 2px solid Highlight;
                     }
                 }
@@ -773,6 +890,9 @@
             </symbol>
             <symbol id="i-arrow" viewBox="0 0 24 24">
                 <path d="M5 12h14M13 6l6 6-6 6" />
+            </symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14" />
             </symbol>
         </svg>
 
@@ -841,6 +961,30 @@
                 </section>
 
                 <section class="panel editors" aria-label="Text converter">
+                    <div class="tabbar">
+                        <div
+                            class="tab-list"
+                            id="tabList"
+                            role="tablist"
+                            aria-label="Converter tabs"
+                        ></div>
+                        <button
+                            class="tab-add"
+                            id="addTabButton"
+                            type="button"
+                            aria-label="New tab"
+                            title="New tab"
+                        >
+                            <svg aria-hidden="true">
+                                <use href="#i-plus" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div
+                        class="editors-grid"
+                        id="editorsPanel"
+                        role="tabpanel"
+                    >
                     <div class="field">
                         <div class="field-head">
                             <label for="plainText">Plain</label>
@@ -915,6 +1059,7 @@
                             </button>
                         </div>
                     </div>
+                    </div>
                 </section>
             </main>
         </div>
@@ -976,6 +1121,9 @@
                 copyStyled: $("[data-copy='styledText']"),
                 themeSwitch: $("#themeSwitch"),
                 themeColor: $("meta[name='theme-color']"),
+                tabList: $("#tabList"),
+                tabAdd: $("#addTabButton"),
+                editorsPanel: $("#editorsPanel"),
                 dialog: $("#historyDialog"),
                 historyButton: $("#historyButton"),
                 historyList: $("#historyList"),
@@ -990,11 +1138,13 @@
                 style: "glyph:style",
                 text: "glyph:text",
                 history: "glyph:history",
+                tabs: "glyph:tabs",
             });
             const MAX_HISTORY = 15;
+            const MAX_TABS = 10;
             const PREVIEW_LENGTH = 40;
             const PREVIEW_SAMPLE = "Hello World 123";
-            const DEFAULT_STYLE = "bold";
+            const DEFAULT_STYLE = "strike";
             const THEMES = ["light", "dark", "system"];
             const darkQuery = matchMedia("(prefers-color-scheme: dark)");
 
@@ -1045,6 +1195,7 @@
              * combining mark to every grapheme (`mark`).
              */
             const STYLES = [
+                { id: "strike", name: "Strikethrough", mark: "̶" },
                 {
                     id: "bold",
                     name: "Bold",
@@ -1188,7 +1339,6 @@
                     name: "Squared negative",
                     map: alphabet({ upper: 0x1f170 }),
                 },
-                { id: "strike", name: "Strikethrough", mark: "̶" },
                 { id: "underline", name: "Underline", mark: "̲" },
             ];
             const STYLE_BY_ID = new Map(STYLES.map((style) => [style.id, style]));
@@ -1251,11 +1401,217 @@
             let styleId = DEFAULT_STYLE;
             let theme = "system";
             let history = [];
+            let tabs = [];
+            let activeTabId = null;
             let previewSample = null;
             let toastTimer;
-            let saveTimer;
+            let tabSaveTimer;
             const previews = new Map();
+            const tabEls = new Map();
             const currentStyle = () => STYLE_BY_ID.get(styleId);
+
+            // ---- Tabs -----------------------------------------------------
+
+            const makeId = () =>
+                Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+            const activeTab = () => tabs.find((tab) => tab.id === activeTabId);
+
+            const newTab = (plain, style) => ({
+                id: makeId(),
+                plain,
+                style: STYLE_BY_ID.has(style) ? style : DEFAULT_STYLE,
+            });
+
+            const tabLabel = (tab) => {
+                const line = tab.plain.split("\n", 1)[0].trim();
+                if (!line) return "New tab";
+                const chars = graphemes(line);
+                return chars.length > 18
+                    ? chars.slice(0, 18).join("") + "…"
+                    : line;
+            };
+
+            const tabTitle = (tab) =>
+                tab.plain.split("\n", 1)[0].trim().slice(0, 120) || "New tab";
+
+            function renderTabs() {
+                const fragment = document.createDocumentFragment();
+                tabEls.clear();
+                for (const tab of tabs) {
+                    const button = document.createElement("div");
+                    button.className = "tab";
+                    button.id = `tab-${tab.id}`;
+                    button.dataset.id = tab.id;
+                    button.setAttribute("role", "tab");
+                    button.setAttribute("aria-controls", "editorsPanel");
+                    button.setAttribute(
+                        "aria-selected",
+                        String(tab.id === activeTabId),
+                    );
+                    button.tabIndex = tab.id === activeTabId ? 0 : -1;
+                    button.title = tabTitle(tab);
+                    const label = document.createElement("span");
+                    label.className = "tab-label";
+                    label.textContent = tabLabel(tab);
+                    const close = document.createElement("button");
+                    close.type = "button";
+                    close.className = "tab-close";
+                    close.setAttribute(
+                        "aria-label",
+                        `Close tab: ${tabLabel(tab)}`,
+                    );
+                    close.innerHTML =
+                        "<svg aria-hidden='true'><use href='#i-x'/></svg>";
+                    button.append(label, close);
+                    fragment.append(button);
+                    tabEls.set(tab.id, { button, label });
+                }
+                elements.tabList.replaceChildren(fragment);
+                elements.tabAdd.disabled = tabs.length >= MAX_TABS;
+                elements.editorsPanel.setAttribute(
+                    "aria-labelledby",
+                    `tab-${activeTabId}`,
+                );
+            }
+
+            function refreshTabLabel() {
+                const tab = activeTab();
+                const els = tabEls.get(activeTabId);
+                if (!tab || !els) return;
+                els.label.textContent = tabLabel(tab);
+                els.button.title = tabTitle(tab);
+            }
+
+            /** Loads a tab's text and style into the editors. */
+            function loadTab(tab) {
+                styleId = STYLE_BY_ID.has(tab.style) ? tab.style : DEFAULT_STYLE;
+                elements.plain.value = tab.plain;
+                elements.styled.value = convert(tab.plain, currentStyle());
+                elements.styleList.querySelector(
+                    `input[value="${styleId}"]`,
+                ).checked = true;
+                updateUI();
+            }
+
+            /** Copies the current editor contents into the active tab. */
+            function syncActiveTab() {
+                const tab = activeTab();
+                if (!tab) return;
+                tab.plain = elements.plain.value;
+                tab.style = styleId;
+            }
+
+            function switchTab(id) {
+                if (id === activeTabId || !tabs.some((tab) => tab.id === id))
+                    return;
+                syncActiveTab();
+                activeTabId = id;
+                renderTabs();
+                loadTab(activeTab());
+                tabEls.get(id)?.button.scrollIntoView?.({
+                    block: "nearest",
+                    inline: "nearest",
+                });
+                scrollStyleIntoView();
+                scheduleTabSave();
+            }
+
+            /** Creates and activates a fresh tab; null when at the limit. */
+            function createTab(plain, style) {
+                if (tabs.length >= MAX_TABS) return null;
+                syncActiveTab();
+                const tab = newTab(plain, style);
+                tabs.push(tab);
+                activeTabId = tab.id;
+                renderTabs();
+                loadTab(tab);
+                scheduleTabSave();
+                return tab;
+            }
+
+            function addTab() {
+                if (!createTab("", styleId)) {
+                    showToast(`Maximum of ${MAX_TABS} tabs`);
+                    return;
+                }
+                elements.plain.focus();
+            }
+
+            function closeTab(id) {
+                const index = tabs.findIndex((tab) => tab.id === id);
+                if (index === -1) return;
+                const wasActive = id === activeTabId;
+                syncActiveTab();
+                tabs.splice(index, 1);
+                if (!tabs.length) tabs = [newTab("", styleId)];
+                if (wasActive)
+                    activeTabId =
+                        tabs[Math.max(0, index - 1)]?.id ?? tabs[0].id;
+                renderTabs();
+                if (wasActive) loadTab(activeTab());
+                scheduleTabSave();
+                tabEls.get(activeTabId)?.button.focus();
+            }
+
+            function saveTabs() {
+                safeStorage.set(
+                    STORAGE.tabs,
+                    JSON.stringify({ active: activeTabId, tabs }),
+                );
+            }
+
+            function scheduleTabSave() {
+                clearTimeout(tabSaveTimer);
+                tabSaveTimer = setTimeout(saveTabs, 250);
+            }
+
+            function normalizeTabs(value) {
+                if (!value || !Array.isArray(value.tabs)) return [];
+                const seen = new Set();
+                const restored = [];
+                for (const entry of value.tabs) {
+                    if (restored.length >= MAX_TABS) break;
+                    if (
+                        !entry ||
+                        typeof entry.id !== "string" ||
+                        !entry.id ||
+                        typeof entry.plain !== "string"
+                    )
+                        continue;
+                    const id = seen.has(entry.id) ? makeId() : entry.id;
+                    seen.add(id);
+                    restored.push({
+                        id,
+                        plain: entry.plain.slice(0, 100000),
+                        style: STYLE_BY_ID.has(entry.style)
+                            ? entry.style
+                            : DEFAULT_STYLE,
+                    });
+                }
+                return restored;
+            }
+
+            function loadTabs() {
+                let stored = null;
+                try {
+                    stored = JSON.parse(safeStorage.get(STORAGE.tabs) ?? "null");
+                } catch {
+                    stored = null;
+                }
+                tabs = normalizeTabs(stored);
+                if (!tabs.length)
+                    tabs = [
+                        newTab(
+                            safeStorage.get(STORAGE.text) ?? "",
+                            safeStorage.get(STORAGE.style),
+                        ),
+                    ];
+                activeTabId = tabs.some((tab) => tab.id === stored?.active)
+                    ? stored.active
+                    : tabs[0].id;
+                renderTabs();
+                loadTab(activeTab());
+            }
 
             // ---- Rendering ------------------------------------------------
 
@@ -1309,6 +1665,7 @@
                 elements.clear.disabled = !hasPlain && !hasStyled;
                 elements.copyPlain.disabled = !hasPlain;
                 elements.copyStyled.disabled = !hasStyled;
+                refreshTabLabel();
                 renderPreviews();
             }
 
@@ -1366,6 +1723,7 @@
                     actions.append(
                         makeButton("Copy", "copy"),
                         makeButton("Use", "use"),
+                        makeButton("New tab", "newtab"),
                         makeButton("Delete", "delete", true),
                     );
                     item.append(text, actions);
@@ -1434,7 +1792,8 @@
             function setPlainText(text) {
                 elements.plain.value = text;
                 elements.styled.value = convert(text, currentStyle());
-                scheduleTextSave();
+                syncActiveTab();
+                scheduleTabSave();
                 updateUI();
             }
 
@@ -1444,6 +1803,8 @@
                     `input[value="${styleId}"]`,
                 ).checked = true;
                 safeStorage.set(STORAGE.style, styleId);
+                syncActiveTab();
+                scheduleTabSave();
                 elements.styled.value = convert(
                     elements.plain.value,
                     currentStyle(),
@@ -1459,14 +1820,6 @@
                     top: option.offsetTop - 8,
                     left: option.offsetLeft - 8,
                 });
-            }
-
-            function scheduleTextSave() {
-                clearTimeout(saveTimer);
-                saveTimer = setTimeout(
-                    () => safeStorage.set(STORAGE.text, elements.plain.value),
-                    250,
-                );
             }
 
             function normalizeHistory(value) {
@@ -1528,7 +1881,8 @@
 
             elements.styled.addEventListener("input", () => {
                 elements.plain.value = decode(elements.styled.value);
-                scheduleTextSave();
+                syncActiveTab();
+                scheduleTabSave();
                 updateUI();
             });
 
@@ -1551,6 +1905,44 @@
             elements.clear.addEventListener("click", () => {
                 setPlainText("");
                 elements.plain.focus();
+            });
+
+            elements.tabAdd.addEventListener("click", addTab);
+
+            elements.tabList.addEventListener("click", (event) => {
+                const tab = event.target.closest(".tab");
+                if (!tab) return;
+                if (event.target.closest(".tab-close"))
+                    closeTab(tab.dataset.id);
+                else switchTab(tab.dataset.id);
+            });
+
+            elements.tabList.addEventListener("keydown", (event) => {
+                const tab = event.target.closest(".tab");
+                if (!tab) return;
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    switchTab(tab.dataset.id);
+                } else if (
+                    (event.key === "ArrowLeft" || event.key === "ArrowRight") &&
+                    !event.altKey
+                ) {
+                    event.preventDefault();
+                    const index = tabs.findIndex(
+                        (entry) => entry.id === activeTabId,
+                    );
+                    const next =
+                        tabs[
+                            (index + (event.key === "ArrowRight" ? 1 : -1) +
+                                tabs.length) %
+                                tabs.length
+                        ];
+                    switchTab(next.id);
+                    tabEls.get(next.id)?.button.focus();
+                } else if (event.key === "Delete") {
+                    event.preventDefault();
+                    closeTab(tab.dataset.id);
+                }
             });
 
             elements.historyButton.addEventListener("click", () => {
@@ -1577,7 +1969,14 @@
                 } else if (button.dataset.action === "use") {
                     elements.plain.value = entry.plain;
                     setStyle(entry.style);
-                    safeStorage.set(STORAGE.text, entry.plain);
+                    scrollStyleIntoView();
+                    elements.dialog.close();
+                    elements.plain.focus();
+                } else if (button.dataset.action === "newtab") {
+                    if (!createTab(entry.plain, entry.style)) {
+                        showToast(`Maximum of ${MAX_TABS} tabs`);
+                        return;
+                    }
                     scrollStyleIntoView();
                     elements.dialog.close();
                     elements.plain.focus();
@@ -1593,14 +1992,42 @@
             });
 
             document.addEventListener("keydown", (event) => {
+                if (event.defaultPrevented || elements.dialog.open) return;
                 if (
                     event.key === "Enter" &&
                     (event.metaKey || event.ctrlKey) &&
-                    !event.repeat &&
-                    !elements.dialog.open
+                    !event.repeat
                 ) {
                     event.preventDefault();
                     if (elements.styled.value) copyField(elements.styled);
+                    return;
+                }
+                if (event.altKey && !event.ctrlKey && !event.metaKey) {
+                    const digit = /^Digit([1-9])$/u.exec(event.code);
+                    if (digit) {
+                        const tab = tabs[Number(digit[1]) - 1];
+                        if (tab) {
+                            event.preventDefault();
+                            switchTab(tab.id);
+                        }
+                    } else if (
+                        (event.code === "ArrowRight" ||
+                            event.code === "ArrowLeft") &&
+                        !event.repeat
+                    ) {
+                        event.preventDefault();
+                        const index = tabs.findIndex(
+                            (tab) => tab.id === activeTabId,
+                        );
+                        const next =
+                            tabs[
+                                (index +
+                                    (event.code === "ArrowRight" ? 1 : -1) +
+                                    tabs.length) %
+                                    tabs.length
+                            ];
+                        switchTab(next.id);
+                    }
                 }
             });
 
@@ -1616,8 +2043,7 @@
                 } catch {
                     history = [];
                 }
-                elements.plain.value = safeStorage.get(STORAGE.text) ?? "";
-                setStyle(safeStorage.get(STORAGE.style));
+                loadTabs();
                 scrollStyleIntoView();
                 $("#shortcutKey").textContent =
                     /Mac|iPhone|iPad/u.test(navigator.userAgent) ? "⌘ ↵" : "Ctrl ↵";
