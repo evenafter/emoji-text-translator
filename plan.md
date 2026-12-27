@@ -40,8 +40,8 @@ Currently only 2 styles. Can add many more Unicode styles:
 
 ## Advanced Functionality
 * ✅ **Keyboard shortcuts**: Ctrl+Enter to copy styled text; Ctrl+⌘C copies the styled text (toast feedback).
-* ✅ **History**: Recent translations log (saved on copy, deduped, persisted in `localStorage`, with "Use" and "New tab" actions).
-* ✅ **Tabs**: Multiple converter tabs, each with its own text and style (persisted in `localStorage`; `Alt+1–9` to switch, `Alt+←/→` to cycle).
+* ✅ **History**: Per-tab recent translations log (saved on copy, deduped, persisted in `localStorage`, with "Use" and "New tab" actions; closing a tab discards its history).
+* ✅ **Tabs**: Multiple converter tabs, each with its own text and style (persisted in `localStorage`; `Alt+1–9` to switch).
 * **Share URL**: Encode text in URL query parameters for easy sharing.
 
 ---

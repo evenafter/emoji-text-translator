@@ -1078,7 +1078,7 @@
             </div>
             <div class="dialog-body">
                 <p class="empty" id="historyEmpty">
-                    Copied styled text will appear here.
+                    Copied styled text from this tab will appear here.
                 </p>
                 <ol class="history-list" id="historyList"></ol>
             </div>
@@ -1135,9 +1135,6 @@
 
             const STORAGE = Object.freeze({
                 theme: "glyph:theme",
-                style: "glyph:style",
-                text: "glyph:text",
-                history: "glyph:history",
                 tabs: "glyph:tabs",
             });
             const MAX_HISTORY = 15;
@@ -1400,7 +1397,6 @@
 
             let styleId = DEFAULT_STYLE;
             let theme = "system";
-            let history = [];
             let tabs = [];
             let activeTabId = null;
             let previewSample = null;
@@ -1420,6 +1416,7 @@
                 id: makeId(),
                 plain,
                 style: STYLE_BY_ID.has(style) ? style : DEFAULT_STYLE,
+                history: [],
             });
 
             const tabLabel = (tab) => {
@@ -1491,6 +1488,7 @@
                     `input[value="${styleId}"]`,
                 ).checked = true;
                 updateUI();
+                renderHistory();
             }
 
             /** Copies the current editor contents into the active tab. */
@@ -1586,6 +1584,7 @@
                         style: STYLE_BY_ID.has(entry.style)
                             ? entry.style
                             : DEFAULT_STYLE,
+                        history: normalizeHistory(entry.history),
                     });
                 }
                 return restored;
@@ -1599,13 +1598,7 @@
                     stored = null;
                 }
                 tabs = normalizeTabs(stored);
-                if (!tabs.length)
-                    tabs = [
-                        newTab(
-                            safeStorage.get(STORAGE.text) ?? "",
-                            safeStorage.get(STORAGE.style),
-                        ),
-                    ];
+                if (!tabs.length) tabs = [newTab("", DEFAULT_STYLE)];
                 activeTabId = tabs.some((tab) => tab.id === stored?.active)
                     ? stored.active
                     : tabs[0].id;
@@ -1699,11 +1692,12 @@
             }
 
             function renderHistory() {
-                elements.historyEmpty.hidden = history.length > 0;
-                elements.clearHistory.disabled = history.length === 0;
-                elements.historyCount.textContent = history.length || "";
+                const entries = activeTab()?.history ?? [];
+                elements.historyEmpty.hidden = entries.length > 0;
+                elements.clearHistory.disabled = entries.length === 0;
+                elements.historyCount.textContent = entries.length || "";
 
-                const items = history.map((entry, index) => {
+                const items = entries.map((entry, index) => {
                     const item = document.createElement("li");
                     item.className = "history-item";
                     item.dataset.index = String(index);
@@ -1802,7 +1796,6 @@
                 elements.styleList.querySelector(
                     `input[value="${styleId}"]`,
                 ).checked = true;
-                safeStorage.set(STORAGE.style, styleId);
                 syncActiveTab();
                 scheduleTabSave();
                 elements.styled.value = convert(
@@ -1837,21 +1830,23 @@
             }
 
             function saveHistory() {
-                safeStorage.set(STORAGE.history, JSON.stringify(history));
+                scheduleTabSave();
                 renderHistory();
             }
 
             function addHistory() {
+                const tab = activeTab();
                 const styled = elements.styled.value;
-                if (!styled || history[0]?.styled === styled) return;
-                history = [
+                if (!tab || !styled || tab.history[0]?.styled === styled)
+                    return;
+                tab.history = [
                     {
                         plain: elements.plain.value,
                         styled,
                         style: styleId,
                         created: Date.now(),
                     },
-                    ...history.filter((entry) => entry.styled !== styled),
+                    ...tab.history.filter((entry) => entry.styled !== styled),
                 ].slice(0, MAX_HISTORY);
                 saveHistory();
             }
@@ -1961,7 +1956,7 @@
                 const index = Number(
                     button?.closest(".history-item")?.dataset.index,
                 );
-                const entry = history[index];
+                const entry = activeTab()?.history?.[index];
                 if (!entry) return;
                 if (button.dataset.action === "copy") {
                     if (await copyText(entry.styled))
@@ -1981,13 +1976,15 @@
                     elements.dialog.close();
                     elements.plain.focus();
                 } else {
-                    history.splice(index, 1);
+                    activeTab().history.splice(index, 1);
                     saveHistory();
                 }
             });
 
             elements.clearHistory.addEventListener("click", () => {
-                history = [];
+                const tab = activeTab();
+                if (!tab) return;
+                tab.history = [];
                 saveHistory();
             });
 
@@ -2004,30 +2001,11 @@
                 }
                 if (event.altKey && !event.ctrlKey && !event.metaKey) {
                     const digit = /^Digit([1-9])$/u.exec(event.code);
-                    if (digit) {
-                        const tab = tabs[Number(digit[1]) - 1];
-                        if (tab) {
-                            event.preventDefault();
-                            switchTab(tab.id);
-                        }
-                    } else if (
-                        (event.code === "ArrowRight" ||
-                            event.code === "ArrowLeft") &&
-                        !event.repeat
-                    ) {
-                        event.preventDefault();
-                        const index = tabs.findIndex(
-                            (tab) => tab.id === activeTabId,
-                        );
-                        const next =
-                            tabs[
-                                (index +
-                                    (event.code === "ArrowRight" ? 1 : -1) +
-                                    tabs.length) %
-                                    tabs.length
-                            ];
-                        switchTab(next.id);
-                    }
+                    if (!digit) return;
+                    const tab = tabs[Number(digit[1]) - 1];
+                    if (!tab) return;
+                    event.preventDefault();
+                    switchTab(tab.id);
                 }
             });
 
@@ -2036,13 +2014,6 @@
             function restore() {
                 renderStyleOptions();
                 applyTheme(safeStorage.get(STORAGE.theme));
-                try {
-                    history = normalizeHistory(
-                        JSON.parse(safeStorage.get(STORAGE.history) ?? "[]"),
-                    );
-                } catch {
-                    history = [];
-                }
                 loadTabs();
                 scrollStyleIntoView();
                 $("#shortcutKey").textContent =
